@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAI Group — Financial Strategy & Credit Auditing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-deep: #071529;
+    --navy-mid: #142d52;
+    --white: #FFFFFF;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5EDD5;
+    --green: #1A7A5E;
+    --green-light: #22A07A;
+    --gray-light: #F4F6FA;
+    --gray-mid: #8B96A8;
+    --text-dark: #0D1B2A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* UTILITY */
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .gold { color: var(--gold); }
+  .green { color: var(--green-light); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(11, 31, 58, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy-deep);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* STICKY MOBILE CTA */
+  .sticky-cta {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    background: var(--gold);
+    color: var(--navy-deep);
+    text-align: center;
+    padding: 16px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border-top: 2px solid var(--gold-light);
+  }
+
+  @media (max-width: 768px) {
+    .sticky-cta { display: block; }
+  }
+
+  /* ═══════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy-deep);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(20, 45, 82, 0.9) 0%, transparent 70%),
+      linear-gradient(135deg, #071529 0%, #0B1F3A 40%, #0f2845 100%);
+    display: flex;
+    align-items: center;
+    padding: 100px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201, 168, 76, 0.12);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 100px;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    color: rgba(255,255,255,0.72);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-sub strong {
+    color: rgba(255,255,255,0.95);
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 4px 24px rgba(201, 168, 76, 0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201, 168, 76, 0.4);
+  }
+
+  .btn-primary .arrow {
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+  }
+
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .trust-item .check {
+    color: var(--green-light);
+    font-size: 1rem;
+  }
+
+  /* VIDEO PLACEHOLDER */
+  .video-placeholder {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    aspect-ratio: 16/10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  }
+
+  .video-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+  }
+
+  .play-btn {
+    width: 64px;
+    height: 64px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--navy-deep);
+    box-shadow: 0 0 0 16px rgba(201,168,76,0.12);
+    position: relative;
+    z-index: 1;
+  }
+
+  .video-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .video-corner-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+    z-index: 1;
+  }
+
+  /* ═══════════════════════════════════════
+     PROBLEM SECTION
+  ═══════════════════════════════════════ */
+  #problema {
+    background: var(--gray-light);
+    padding: 88px 0;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: #4A5568;
+    line-height: 1.75;
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .problem-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 24px;
+    border: 1px solid rgba(11,31,58,0.07);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .problem-card:hover {
+    box-shadow: 0 8px 32px rgba(11,31,58,0.1);
+    transform: translateY(-2px);
+  }
+
+  .problem-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: rgba(11,31,58,0.06);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  .problem-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .problem-card p {
+    font-size: 0.9rem;
+    color: #6B7280;
+    line-height: 1.6;
+  }
+
+  /* ═══════════════════════════════════════
+     METHODOLOGY
+  ═══════════════════════════════════════ */
+  #metodologia {
+    background: var(--white);
+    padding: 88px 0;
+  }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .method-card {
+    border-radius: 14px;
+    padding: 36px 32px;
+  }
+
+  .method-generic {
+    background: #F0F0F0;
+    border: 1px solid #E0E0E0;
+    opacity: 0.8;
+  }
+
+  .method-generic .method-tag {
+    background: #D0D0D0;
+    color: #888;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .method-generic h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #888;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .method-generic li {
+    color: #999;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+    list-style: none;
+  }
+
+  .method-generic li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: #C0C0C0;
+  }
+
+  .method-eai {
+    background: var(--navy);
+    background-image: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    box-shadow: 0 20px 60px rgba(11,31,58,0.25);
+  }
+
+  .method-eai .method-tag {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .method-eai h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .method-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .method-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .method-dot {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+
+  .method-row h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+
+  .method-row p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  /* ═══════════════════════════════════════
+     SOLUTIONS
+  ═══════════════════════════════════════ */
+  #soluciones {
+    background: var(--navy-deep);
+    padding: 88px 0;
+  }
+
+  #soluciones .section-label { color: var(--gold); }
+  #soluciones .section-title { color: var(--white); }
+  #soluciones .section-intro { color: rgba(255,255,255,0.6); }
+
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .sol-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sol-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .sol-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+
+  .sol-card:hover::before { opacity: 1; }
+
+  .sol-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .sol-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .sol-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+  }
+
+  .sol-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 16px;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .sol-card:hover .sol-link { gap: 10px; }
+
+  /* ═══════════════════════════════════════
+     AUTHORITY
+  ═══════════════════════════════════════ */
+  #autoridad {
+    background: var(--white);
+    padding: 88px 0;
+  }
+
+  .authority-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .portrait-box {
+    background: var(--navy);
+    border-radius: 16px;
+    aspect-ratio: 3/4;
+    max-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 72px rgba(11,31,58,0.2);
+  }
+
+  .portrait-box::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(0deg, rgba(11,31,58,0.8) 0%, transparent 100%);
+  }
+
+  .portrait-placeholder {
+    font-size: 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portrait-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portrait-name-tag {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+    background: rgba(11,31,58,0.9);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .portrait-name-tag .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .portrait-name-tag .title-tag {
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .authority-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 0.7;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  .authority-quote {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--navy);
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .authority-sig {
+    font-size: 0.9rem;
+    color: var(--gray-mid);
+    font-weight: 600;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .authority-sig::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+    display: block;
+  }
+
+  .authority-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(11,31,58,0.1);
+    flex-wrap: wrap;
+  }
+
+  .stat-item .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-item .stat-num span { color: var(--gold); }
+
+  .stat-item .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray-mid);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* ═══════════════════════════════════════
+     VIDEO TESTIMONIAL
+  ═══════════════════════════════════════ */
+  #video-mid {
+    background: var(--gray-light);
+    padding: 72px 0;
+  }
+
+  .video-large {
+    background: var(--navy);
+    border-radius: 16px;
+    aspect-ratio: 16/7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    max-width: 880px;
+    margin: 0 auto;
+    box-shadow: 0 32px 80px rgba(11,31,58,0.25);
+  }
+
+  .video-large::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(11,31,58,0.6) 0%, rgba(201,168,76,0.08) 100%);
+  }
+
+  .video-large-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .video-large-inner .play-btn {
+    margin: 0 auto 16px;
+    width: 76px;
+    height: 76px;
+    font-size: 1.6rem;
+  }
+
+  .video-large-inner p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .video-large-inner h4 {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+
+  /* ═══════════════════════════════════════
+     FINAL CTA
+  ═══════════════════════════════════════ */
+  #cta-final {
+    background: var(--navy-deep);
+    background-image: linear-gradient(160deg, #071529 0%, #0f2845 50%, #071529 100%);
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta-final::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .cta-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 680px;
+    margin: 0 auto 24px;
+    letter-spacing: -0.02em;
+    position: relative;
+  }
+
+  .cta-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-btn-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .btn-cta-xl {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 8px 40px rgba(201,168,76,0.35);
+  }
+
+  .btn-cta-xl:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 56px rgba(201,168,76,0.45);
+  }
+
+  .cta-micro {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.78rem;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .cta-trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .cta-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.45);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .cta-trust-item .icon { color: var(--green-light); font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: #040d19;
+    padding: 36px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer p {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  footer a { color: rgba(201,168,76,0.7); text-decoration: none; }
+
+  /* ═══════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════ */
+  @media (max-width: 900px) {
+    .hero-grid,
+    .method-grid,
+    .authority-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .hero-sub { max-width: 100%; }
+
+    .video-placeholder { order: -1; }
+
+    .solutions-grid,
+    .problem-grid { grid-template-columns: 1fr; }
+
+    .portrait-box { max-height: 320px; aspect-ratio: 16/9; }
+
+    .authority-stats { gap: 24px; }
+
+    #cta-final { padding: 72px 0 100px; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 14px 16px; }
+
+    .nav-logo { font-size: 1.2rem; }
+
+    .solutions-grid { grid-template-columns: 1fr; }
+
+    .method-grid { grid-template-columns: 1fr; }
+
+    .cta-trust-row { gap: 16px; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">EAI <span>Group</span></div>
+  <a href="#cta-final" class="nav-cta">Agenda tu Evaluación →</a>
+</nav>
+
+<!-- STICKY MOBILE CTA -->
+<a href="#cta-final" class="sticky-cta">👉 Agendar mi Evaluación Estratégica</a>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-left">
+        <div class="hero-badge fade-up">BANK-READY · ESTRATEGIA FINANCIERA</div>
+        <h1 class="hero-headline fade-up delay-1">
+          Deja de ser <em>invisible</em> para los bancos. Construye un perfil financiero de alto nivel.
+        </h1>
+        <p class="hero-sub fade-up delay-2">
+          No solo reparamos crédito; <strong>auditamos la integridad de tus datos bajo leyes federales</strong> para que dejes de ser "score-ready" y te conviertas en <strong>Bank-Ready.</strong>
+        </p>
+        <a href="#cta-final" class="btn-primary fade-up delay-3">
+          Quiero mi Auditoría de Crédito Ahora
+          <span class="arrow">→</span>
+        </a>
+        <div class="hero-trust fade-up delay-4">
+          <span class="trust-item"><span class="check">✓</span> FCRA Compliance</span>
+          <span class="trust-item"><span class="check">✓</span> Metro 2 Standards</span>
+          <span class="trust-item"><span class="check">✓</span> Consulta Confidencial</span>
+        </div>
+      </div>
+
+      <div class="hero-right fade-up delay-2">
+        <div class="video-placeholder">
+          <div class="video-corner-badge">CEO · Emmanuel</div>
+          <div class="play-btn">▶</div>
+          <div class="video-label">Video del CEO — Mensaje Personal</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     PROBLEMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section id="problema">
+  <div class="container">
+    <span class="section-label reveal">El problema real</span>
+    <h2 class="section-title reveal">¿Tu score de 700 no es suficiente para<br>que te digan que <em style="color:var(--green)">SÍ</em>?</h2>
+    <p class="section-intro reveal">
+      Muchos creen que el puntaje lo es todo, pero el sistema ha cambiado. Los bancos hoy rechazan a miles de personas con "buen crédito" porque su estructura financiera está vacía o llena de errores de reporte.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon">🚫</div>
+        <div>
+          <h3>Aplicaciones denegadas sin explicación</h3>
+          <p>Tienes historial, tienes score, pero el banco dice no. El problema no es tu número — es tu estructura de datos.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">💰</div>
+        <div>
+          <h3>Ahorros estancados, capital inalcanzable</h3>
+          <p>Trabajas duro pero el dinero del banco sigue siendo inalcanzable. Sin la estructura correcta, el capital de otros seguirá siendo inaccesible.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">📊</div>
+        <div>
+          <h3>DTI elevado o perfil "sin sustancia"</h3>
+          <p>Te han dicho que tu ratio deuda-ingreso es muy alto o que tu perfil no tiene suficiente profundidad. Esto se puede corregir con estrategia.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">🏗️</div>
+        <div>
+          <h3>Falta de estructura financiera real</h3>
+          <p>Un score no es un perfil. Los bancos buscan sustancia, historial diversificado y coherencia de datos — no solo un número.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     METODOLOGÍA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section id="metodologia">
+  <div class="container">
+    <span class="section-label reveal">Nuestra diferencia</span>
+    <h2 class="section-title reveal">Auditoría de Datos vs.<br>Reparación de Crédito Común</h2>
+    <p class="section-intro reveal">
+      Mientras otros envían plantillas genéricas que los burós detectan en segundos, en EAI Group utilizamos la ley federal FCRA y estándares Metro 2 para exigir precisión total.
+    </p>
+
+    <div class="method-grid">
+
+      <!-- GENÉRICO -->
+      <div class="method-card method-generic reveal">
+        <div class="method-tag">Reparación genérica</div>
+        <h3>Lo que ofrecen los demás</h3>
+        <ul>
+          <li>Cartas de disputa genéricas y masivas</li>
+          <li>Resultados temporales o inconsistentes</li>
+          <li>Sin estrategia de funding o hipoteca</li>
+          <li>Sin cumplimiento legal real</li>
+          <li>Información duplicada o inexacta</li>
+        </ul>
+      </div>
+
+      <!-- EAI METHODOLOGY -->
+      <div class="method-card method-eai reveal">
+        <div class="method-tag">✦ EAI Group — Metodología Avanzada</div>
+        <h3>El estándar financiero que mereces</h3>
+
+        <div class="method-row">
+          <div class="method-dot">🔍</div>
+          <div>
+            <h4>Auditoría Profunda</h4>
+            <p>Identificamos errores de datos que los algoritmos bancarios usan para rechazarte — desde líneas mal reportadas hasta fechas incorrectas.</p>
+          </div>
+        </div>
+
+        <div class="method-row">
+          <div class="method-dot">⚖️</div>
+          <div>
+            <h4>Cumplimiento Legal (FCRA + Metro 2)</h4>
+            <p>Forzamos a los burós a reportar solo información 100% veraz y verificable bajo la ley federal. No es negociable.</p>
+          </div>
+        </div>
+
+        <div class="method-row">
+          <div class="method-dot">🏦</div>
+          <div>
+            <h4>Estructura de Funding</h4>
+            <p>Preparamos tu perfil para que califiques a tarjetas de $20k+, préstamos comerciales o tu primera hipoteca con la mejor tasa.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SOLUCIONES POR AVATAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section id="soluciones">
+  <div class="container">
+    <span class="section-label reveal">Para quién es esto</span>
+    <h2 class="section-title reveal">Estrategias diseñadas<br>para tu meta real</h2>
+    <p class="section-intro reveal">No somos una solución genérica. Cada perfil tiene una ruta específica hacia el capital que necesita.</p>
+
+    <div class="solutions-grid">
+
+      <div class="sol-card reveal">
+        <span class="sol-icon">🏢</span>
+        <h3>Dueños de Negocio</h3>
+        <p>Separa tu crédito personal del comercial y accede a capital (OPM) para escalar sin tocar tus ahorros personales. Construye un perfil empresarial sólido e independiente.</p>
+        <a href="#cta-final" class="sol-link">Explorar estrategia →</a>
+      </div>
+
+      <div class="sol-card reveal">
+        <span class="sol-icon">🚛</span>
+        <h3>Truck Drivers</h3>
+        <p>Deja de ser solo un chofer. Construye la estructura crediticia necesaria para convertirte en dueño de tu propia flota. El camino de operador a empresario comienza aquí.</p>
+        <a href="#cta-final" class="sol-link">Explorar estrategia →</a>
+      </div>
+
+      <div class="sol-card reveal">
+        <span class="sol-icon">🏠</span>
+        <h3>Primeros Compradores de Casa</h3>
+        <p>Optimizamos tu DTI y perfil completo para que califiques a la mejor tasa de interés del mercado. Tu primera hipoteca no debería costarte de más.</p>
+        <a href="#cta-final" class="sol-link">Explorar estrategia →</a>
+      </div>
+
+      <div class="sol-card reveal">
+        <span class="sol-icon">⚡</span>
+        <h3>Optimización Express</h3>
+        <p>Estrategias de utilización inteligente para subir puntos de forma estratégica en tiempo récord. Ideal si tienes una meta financiera próxima.</p>
+        <a href="#cta-final" class="sol-link">Explorar estrategia →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     VIDEO MID
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section id="video-mid">
+  <div class="container">
+    <span class="section-label reveal" style="display:block;text-align:center;margin-bottom:12px">Casos de éxito</span>
+    <h2 class="section-title reveal" style="text-align:center;max-width:600px;margin:0 auto 32px">Lo que dicen nuestros clientes</h2>
+
+    <div class="video-large reveal">
+      <div class="video-large-inner">
+        <h4>Testimonios reales — Clientes EAI Group</h4>
+        <div class="play-btn" style="margin:0 auto 16px">▶</div>
+        <p>Video testimonial · Placeholder</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     AUTHORITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section id="autoridad">
+  <div class="container">
+    <div class="authority-grid">
+
+      <div class="reveal">
+        <div class="portrait-box">
+          <div class="portrait-placeholder">👤</div>
+          <div class="portrait-label">Foto profesional CEO</div>
+          <div class="portrait-name-tag">
+            <div class="name">Emmanuel</div>
+            <div class="title-tag">CEO & Estratega Financiero · EAI Group</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="section-label">La historia detrás</span>
+        <h2 class="section-title">De la cabina de un camión<br>a estratega financiero.</h2>
+        <div class="authority-quote-mark">"</div>
+        <p class="authority-quote">
+          Sé lo que es trabajar duro 12 horas al día y sentir que el sistema no está de tu lado. Yo estuve ahí. Mi éxito no fue suerte, fue entender las reglas del juego bancario. Hoy, mi misión en EAI Group es darle a nuestra comunidad latina las herramientas legales para que el dinero deje de ser un obstáculo y se convierta en su mayor aliado.
+        </p>
+        <div class="authority-sig">Emmanuel — CEO de EAI Group</div>
+
+        <div class="authority-stats">
+          <div class="stat-item">
+            <div class="stat-num">500<span>+</span></div>
+            <div class="stat-label">Perfiles<br>auditados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">$2M<span>+</span></div>
+            <div class="stat-label">En capital<br>accedido</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">97<span>%</span></div>
+            <div class="stat-label">Tasa de<br>satisfacción</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     FINAL CTA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section id="cta-final">
+  <div class="container">
+    <p class="cta-eyebrow">Siguiente paso</p>
+    <h2 class="cta-headline">
+      El capital que necesitas está a una auditoría de distancia.
+    </h2>
+    <p class="cta-sub">
+      No permitas que un reporte mal estructurado limite tu futuro. Deja que los expertos en cumplimiento legal tomen el control de tu perfil financiero.
+    </p>
+    <div class="cta-btn-wrap">
+      <a href="#" class="btn-cta-xl">
+        📅 Agendar mi Evaluación Estratégica
+      </a>
+    </div>
+    <p class="cta-micro">Consulta confidencial · Sin compromiso · 100% gratis</p>
+
+    <div class="cta-trust-row">
+      <span class="cta-trust-item"><span class="icon">✓</span> FCRA Compliant</span>
+      <span class="cta-trust-item"><span class="icon">✓</span> Metro 2 Standards</span>
+      <span class="cta-trust-item"><span class="icon">✓</span> Estrategia personalizada</span>
+      <span class="cta-trust-item"><span class="icon">✓</span> Resultados documentados</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    © 2026 <strong style="color:rgba(255,255,255,0.6)">EAI Group</strong> · Financial Strategy & Credit Auditing · U.S.-Based Firm<br>
+    <span style="font-size:0.73rem;margin-top:6px;display:block">
+      EAI Group is not a credit repair organization as defined under federal or state law. We are a financial strategy consultancy specializing in FCRA-compliant data auditing.
+      <br><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Contact</a>
+    </span>
+  </p>
+</footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
